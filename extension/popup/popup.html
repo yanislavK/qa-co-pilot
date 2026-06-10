@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>QA Pilot</title>
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <div id="app">
+    <header class="header">
+      <span class="logo">QA</span>
+      <h1>QA Pilot</h1>
+    </header>
+
+    <!-- Setup form -->
+    <div id="view-setup" class="view">
+      <div class="field">
+        <label for="task-description">Task description <span class="req">*</span></label>
+        <textarea id="task-description" placeholder="Describe the feature you're testing…" rows="3"></textarea>
+      </div>
+      <div class="field">
+        <label for="staging-url">Staging URL <span class="req">*</span></label>
+        <input type="url" id="staging-url" placeholder="https://staging.example.com">
+      </div>
+      <div class="field">
+        <label for="project">Project</label>
+        <input type="text" id="project" placeholder="Project name">
+      </div>
+      <div class="field">
+        <label for="figma-url">Figma URL <span class="opt">(optional)</span></label>
+        <input type="url" id="figma-url" placeholder="https://figma.com/…">
+      </div>
+      <div id="setup-error" class="error hidden"></div>
+      <button id="btn-start" class="btn btn-primary">▶ Start Recording</button>
+    </div>
+
+    <!-- Recording view -->
+    <div id="view-recording" class="view hidden">
+      <div class="status-badge recording">
+        <span class="dot"></span> Recording
+      </div>
+      <div class="session-task" id="recording-task"></div>
+      <div class="stat-row">
+        <span id="event-count">0 events</span>
+        <span id="elapsed-time">00:00</span>
+      </div>
+      <button id="btn-stop" class="btn btn-danger">■ Stop &amp; Analyze</button>
+    </div>
+
+    <!-- Done view -->
+    <div id="view-done" class="view hidden">
+      <div class="status-badge done">✓ Session saved</div>
+      <p class="hint">Open the dashboard to view AI-generated test cases.</p>
+      <a id="btn-dashboard" href="http://localhost:3000" target="_blank" class="btn btn-primary">Open Dashboard</a>
+      <button id="btn-new" class="btn btn-ghost">New Session</button>
+    </div>
+  </div>
+  <script src="popup.js"></script>
+</body>
+</html>

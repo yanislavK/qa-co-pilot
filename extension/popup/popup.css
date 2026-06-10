@@ -1,0 +1,119 @@
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  width: 340px;
+  min-height: 200px;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  font-size: 13px;
+  background: #0f0f17;
+  color: #e2e2f0;
+}
+
+#app { padding: 16px; }
+
+.header {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 16px;
+  padding-bottom: 12px;
+  border-bottom: 1px solid #1e1e2e;
+}
+
+.logo {
+  background: #7c3aed;
+  color: #fff;
+  font-weight: 700;
+  font-size: 11px;
+  padding: 3px 6px;
+  border-radius: 4px;
+  letter-spacing: 0.05em;
+}
+
+h1 { font-size: 15px; font-weight: 600; color: #f0f0ff; }
+
+.view { display: flex; flex-direction: column; gap: 10px; }
+.hidden { display: none !important; }
+
+.field { display: flex; flex-direction: column; gap: 4px; }
+label { font-size: 11px; color: #9999bb; font-weight: 500; text-transform: uppercase; letter-spacing: 0.04em; }
+.req { color: #f87171; }
+.opt { color: #555577; font-weight: 400; text-transform: none; letter-spacing: 0; }
+
+input, textarea {
+  background: #1a1a2e;
+  border: 1px solid #2d2d4e;
+  border-radius: 6px;
+  color: #e2e2f0;
+  font-size: 13px;
+  padding: 7px 10px;
+  outline: none;
+  resize: none;
+  width: 100%;
+  font-family: inherit;
+  transition: border-color 0.15s;
+}
+input:focus, textarea:focus { border-color: #7c3aed; }
+input::placeholder, textarea::placeholder { color: #44446a; }
+
+.btn {
+  padding: 9px 14px;
+  border-radius: 7px;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  border: none;
+  text-align: center;
+  text-decoration: none;
+  display: block;
+  width: 100%;
+  transition: opacity 0.15s;
+}
+.btn:hover { opacity: 0.88; }
+.btn-primary { background: #7c3aed; color: #fff; }
+.btn-danger  { background: #dc2626; color: #fff; }
+.btn-ghost   { background: transparent; color: #9999bb; border: 1px solid #2d2d4e; }
+
+.error { font-size: 12px; color: #f87171; background: #1f0a0a; border-radius: 5px; padding: 7px 10px; }
+
+/* Recording status */
+.status-badge {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 12px;
+  font-weight: 600;
+  padding: 6px 10px;
+  border-radius: 6px;
+}
+.status-badge.recording { background: #1a0a0a; color: #f87171; }
+.status-badge.done      { background: #0a1a0a; color: #4ade80; }
+
+@keyframes blink { 0%,100%{opacity:1} 50%{opacity:.2} }
+.dot {
+  width: 8px; height: 8px;
+  background: #f87171;
+  border-radius: 50%;
+  animation: blink 1.2s ease-in-out infinite;
+}
+
+.session-task {
+  font-size: 12px;
+  color: #9999bb;
+  background: #1a1a2e;
+  border-radius: 6px;
+  padding: 8px 10px;
+  line-height: 1.4;
+  max-height: 56px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.stat-row {
+  display: flex;
+  justify-content: space-between;
+  font-size: 12px;
+  color: #55557a;
+}
+
+.hint { font-size: 12px; color: #55557a; line-height: 1.5; }
